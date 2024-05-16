@@ -1,4 +1,4 @@
-## 请求体
+## 1. 请求体
 
 - **url** : http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]
 - **methods** : `POST`
@@ -23,7 +23,7 @@
 | type | **消息类型**, 字段留空解析为纯文本 | `String`  `text` | - | Y | `text`  `fileUrl` `base64` | 支持 **文字** 和 **文件**，  |
 | content | **消息内容**，如果希望发多个Url并解析，type 指定为 fileUrl 同时，content 里填 url 以英文逗号分隔 | `String` | - | N | - |
 
-## 返回体
+## 2. 返回体
 
 - **`success`**: 消息发送成功与否，群发消息即使部份发送成功也会返回 `true`
 - **`message`**: 出错时提示的消息
@@ -57,7 +57,7 @@
 }
 ```
 
-## 请求示例 curl
+## 3. 请求示例 curl
 
 ### 发给个人
 
