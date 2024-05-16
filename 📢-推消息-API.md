@@ -24,7 +24,7 @@
 
 ## 示例 curl
 
-### 发送单条消息
+### 发消息给个人
 
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
@@ -32,6 +32,18 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 --data '{
     "to": "testUser",
     "data": { "content": "你好👋" }
+}'
+```
+
+##### 发送群消息
+
+```bash
+curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
+--header 'Content-Type: application/json' \
+--data '{
+    "to": "testGroup",
+    "isRoom": true,
+    "data": { "type": "fileUrl" , "content": "https://download.samplelib.com/jpeg/sample-clouds-400x300.jpg" },
 }'
 ```
 
