@@ -1,4 +1,4 @@
-# 请求结构
+## 请求体
 
 - **url** : http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]
 - **methods** : `POST`
@@ -22,7 +22,40 @@
 | type | **消息类型**, 字段留空解析为纯文本 | `String`  `text` | - | Y | `text`  `fileUrl` | 支持 **文字** 和 **文件**，  |
 | content | **消息内容**，如果希望发多个Url并解析，type 指定为 fileUrl 同时，content 里填 url 以英文逗号分隔 | `String` | - | N | - |
 
-# 请求示例 curl
+## 返回体
+
+- **`success`**: 消息发送成功与否，群发消息即使部份发送成功也会返回 `true`
+- **`message`**: 出错时提示的消息
+  - 消息发送成功: Message sent successfully
+  - 参数校验不通过: Some params is not valid, sending task is suspend...
+  - 消息都发送失败: All Messages [number] sent failed...
+  - 部份发送成功: Part of the message sent successfully...
+- **`task`**: 发送任务详细信息
+  - `task.successCount`: 发送成功条数
+  - `task.totalCount`: 总消息条数
+  - `task.failedCount`: 发送失败条数
+  - `task.reject`: 因为参数校验不通过的参数和 error 提示
+  - `task.sentFailed`: 因为发送失败和 error 提示
+  - `task.notFound`: 因为未找到用户或者群和 error 提示
+
+> 确保消息单次发送一致性，某一条参数校验失败会终止所有消息发送任务
+
+```json
+{
+    "success": true,
+    "message": "",
+    "task": {
+        "successCount": 0,
+        "totalCount": 0,
+        "failedCount": 0,
+        "reject": [],
+        "sentFailed": [],
+        "notFound": []
+    }
+}
+```
+
+## 请求示例 curl
 
 ### 发给个人
 
