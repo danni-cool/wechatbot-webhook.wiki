@@ -5,7 +5,7 @@
 - **contentType** : `application/json`
 - **body** : 格式见下方
 
-### body 参数
+### 1.1 body 参数
 
 > [!TIP] 
 > 发文字或文件外链, 外链会解析成图片或者文件
@@ -16,7 +16,7 @@
 | isRoom | **是否发给群消息**，这个参数决定了找人的时候找的是群还是人，因为昵称其实和群名相同在技术处理上 | `Boolean` | `false`  | Y  |  `true`  `false`  |
 | data | 消息体结构,见下方 [data 结构](#data-结构) | `Object`  `Array` | `false`  | N  |  `true`  `false`  |
 
-### data 结构
+### 1.2 data 结构
 
 | 参数 |  说明 | 数据类型 | 默认值 | 可否为空 | 可选参数 |
 | -- | -- | -- | -- | -- | -- |
@@ -59,7 +59,7 @@
 
 ## 3. 请求示例 curl
 
-### 发给个人
+### 3.1 发给个人
 
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
@@ -70,7 +70,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 发文件（url解析）
+### 3.2 发文件（url解析）
 
 > [!TIP] 
 > 有些情况下，直接发送 url 文件名可能不是我们想要的，给 url 拼接 query 参数 `$alias` 可用于指定发送给目标的文件名（注意：别名不做文件转换）
@@ -87,7 +87,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 发送群消息
+### 3.3 发送群消息
 
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
@@ -99,7 +99,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 同一对象多条消息(群消息同理)
+### 3.4 同一对象多条消息(群消息同理)
 
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
@@ -119,7 +119,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 群发消息
+### 3.5 群发消息
 
 ``` bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
