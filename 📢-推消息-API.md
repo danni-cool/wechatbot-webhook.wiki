@@ -24,7 +24,7 @@
 
 ## 示例 curl
 
-### 发消息给个人
+### 发给个人
 
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
@@ -47,7 +47,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 发文件 url 同时支持修改成目标文件名
+### 发文件（url）
 
 > 有些情况下，直接发送 url 文件名可能不是我们想要的，给 url 拼接 query 参数 `$alias` 可用于指定发送给目标的文件名（注意：别名不做文件转换）
 
