@@ -1,1 +1,1 @@
-Welcome to the wechatbot-webhook wiki!
+此 API 文档部分 api 并未完全实现，请以readme 的版本为准
