@@ -35,19 +35,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 发送群消息
-
-```bash
-curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
---header 'Content-Type: application/json' \
---data '{
-    "to": "testGroup",
-    "isRoom": true,
-    "data": { "type": "fileUrl" , "content": "https://download.samplelib.com/jpeg/sample-clouds-400x300.jpg" },
-}'
-```
-
-### 发文件（url）
+### 发文件（url解析）
 
 > 有些情况下，直接发送 url 文件名可能不是我们想要的，给 url 拼接 query 参数 `$alias` 可用于指定发送给目标的文件名（注意：别名不做文件转换）
 
@@ -61,4 +49,62 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
       "content": "https://download.samplelib.com/jpeg/sample-clouds-400x300.jpg?$alias=cloud.jpg" 
     }
 }'
+```
+
+### 发送群消息
+
+```bash
+curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
+--header 'Content-Type: application/json' \
+--data '{
+    "to": "testGroup",
+    "isRoom": true,
+    "data": { "type": "fileUrl" , "content": "https://download.samplelib.com/jpeg/sample-clouds-400x300.jpg" },
+}'
+```
+
+### 同一对象多条消息(群消息同理)
+
+```bash
+curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
+--header 'Content-Type: application/json' \
+--data '{
+    "to": "testUser",
+    "data": [
+        {
+            "type": "text",
+            "content": "你好👋"
+        },
+        {
+            "type": "fileUrl",
+            "content": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3"
+        }
+    ]
+}'
+```
+
+### 群发消息
+
+``` bash
+curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
+--header 'Content-Type: application/json' \
+--data '[
+    {
+        "to": "testUser1",
+        "data": {
+            "content": "你好👋"
+        }
+    },
+    {
+        "to": "testUser2",
+        "data": [
+          {
+            "content": "你好👋"
+          },
+          {
+            "content": "近况如何？"
+          }
+        ]
+    }
+]'
 ```
