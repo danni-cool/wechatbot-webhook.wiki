@@ -1,11 +1,11 @@
 ## 请求结构
 
-- **Url** : http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]
-- **Methods** : `POST`
-- **ContentType** : `application/json`
-- **Body** : 格式见下方
+- **url** : http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]
+- **methods** : `POST`
+- **contentType** : `application/json`
+- **body** : 格式见下方
 
-## Body 参数
+## body 参数
 
 > 发文字或文件外链, 外链会解析成图片或者文件
 
