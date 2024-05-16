@@ -1,4 +1,4 @@
-# 请求参数
+## 请求结构
 
 - **Url** : http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]
 - **Methods** : `POST`
