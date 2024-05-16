@@ -35,7 +35,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-##### 发送群消息
+### 发送群消息
 
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
