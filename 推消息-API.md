@@ -1,5 +1,3 @@
-## 1.请求参数
-
 - **Url** : http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]
 - **Methods** : `POST`
 - **ContentType** : `application/json`
@@ -15,7 +13,7 @@
 | isRoom | **是否发给群消息**，这个参数决定了找人的时候找的是群还是人，因为昵称其实和群名相同在技术处理上 | `Boolean` | `false`  | Y  |  `true`  `false`  |
 | data | 消息体结构,见下方 `payload.data` | `Object`  `Array` | `false`  | N  |  `true`  `false`  |
 
-#### `data` 结构
+### `data` 结构
 
 | 参数 |  说明 | 数据类型 | 默认值 | 可否为空 | 可选参数 |
 | -- | -- | -- | -- | -- | -- |
