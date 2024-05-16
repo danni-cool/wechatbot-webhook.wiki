@@ -11,7 +11,7 @@
 | -- | -- | -- | -- | -- | -- |
 | to | **消息接收方**，传入`String` 默认是发给昵称（群名同理）, 传入`Object` 结构支持发给备注过的人，比如：`{alias: '备注名'}`，群名不支持备注名 | `String`  `Object` | -  |  N  | - |
 | isRoom | **是否发给群消息**，这个参数决定了找人的时候找的是群还是人，因为昵称其实和群名相同在技术处理上 | `Boolean` | `false`  | Y  |  `true`  `false`  |
-| data | 消息体结构,见下方 [`data` 结构](#) | `Object`  `Array` | `false`  | N  |  `true`  `false`  |
+| data | 消息体结构,见下方 [`data` 结构](#data-结构) | `Object`  `Array` | `false`  | N  |  `true`  `false`  |
 
 ### `data` 结构
 
