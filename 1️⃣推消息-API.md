@@ -179,4 +179,6 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 ]'
 ```
 
-# 推消息v1 版本接口（formData）
+# 2.推消息v1 版本接口（formData）
+
+发送本地消息接口每次只能发送单条消息
