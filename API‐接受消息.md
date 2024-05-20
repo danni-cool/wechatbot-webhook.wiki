@@ -1,6 +1,9 @@
-使用接受消息 api 可以让你做到自定义回复等复杂功能
+使用接受消息 api 可以让你做到自定义回复等复杂功能，
+具体来说：
+1. 当你通过docker部署项目，配置了docker容器的环境变量 `RECVD_MSG_API=https://example.com/your/url`, 那么每次收到消息都会调用你提供的url
+2. 如果只是本地运行，你也可以找到项目里.env 文件的 LOCAL_RECVD_MSG_API 去配置
 
-## 请求体
+## 消息请求体
   - **methods**: `POST`
   - **contentType**: `multipart/form-data`
   - **form格式如下**
