@@ -182,3 +182,36 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 # 2.推消息v1 版本接口（formData）
 
 发送本地消息接口每次只能发送单条消息
+
+## 请求体
+
+- **url**：[http://localhost:3001/webhook/msg?token=[YOUR_PERSONAL_TOKEN]](http://localhost:3001/webhook/msg?token=%5BYOUR_PERSONAL_TOKEN%5D)
+- **methods**: POST
+- **contentType**: multipart/form-data
+- **formData**: 格式见下面表格
+
+### `payload` 结构
+
+| 参数    | 说明                                                                             | 数据类型 | 默认值 | 可否为空 | 可选值  |
+| ------- | -------------------------------------------------------------------------------- | -------- | ------ | -------- | ------- |
+| to      | 消息接收方，传入`String` 默认是发给昵称（群名同理）, 传入 Json String 结构支持发给备注过的人，比如：--form 'to="{alias: \"小号\"}"'，群名不支持备注名称                                       | `String` | -      | N        | -       |
+| isRoom  | **是否发的群消息**，formData纯文本只能使用 `String` 类型，`1`代表是，`0`代表否， | `String` | `0`    | Y        | `1` `0` |
+| content | **文件**，本地文件一次只能发一个，多个文件手动调用多次                           | `Binary` | -      | N        | -       |
+
+### 请求示例 curl
+
+```bash
+curl --location --request POST 'http://localhost:3001/webhook/msg?token=[YOUR_PERSONAL_TOKEN]' \
+--form 'to=testGroup' \
+--form content=@"$HOME/demo.jpg" \
+--form 'isRoom=1'
+```
+
+### 返回值 `response` 结构
+
+```json
+{
+  "success": true,
+  "message": "Message sent successfully"
+}
+```
