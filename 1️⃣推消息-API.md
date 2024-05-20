@@ -25,6 +25,18 @@
 | content | **消息内容**，type 为 `fileUrl` 或 `base64` 时会解析 content 成文件 | `String` | - | N | - |
 | fileAlias | **发送的文件名别名** 仅当 type 为 `fileUrl` 或 `base64`有效，用来解决自定义发送文件名问题，base64类型，不填该参数，默认为 时间戳+文件后缀名 | `String` | - | Y | - |
 
+### 1.3 请求体json示例
+
+```json
+{
+    "to": "Daniel",
+    "data": [{
+       "type": "text",
+       "content": "【提示】欧元区4月Sentix投资者信心指数录得-5.9，为\n2022年2月以来新高。"
+    }]
+}
+```
+
 ## 2. 返回体
 
 - **`success`**: 消息发送成功与否，群发消息即使部份发送成功也会返回 `true`
