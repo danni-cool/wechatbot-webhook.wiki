@@ -88,6 +88,10 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 ```
 
 **base64**
+
+> [!TIP]
+> base64 默认无文件名，所以不填fileAlias的时候，默认为时间戳+文件后缀名,例如 `1716170518601.jpg`
+
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
 --header 'Content-Type: application/json' \
