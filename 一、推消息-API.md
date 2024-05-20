@@ -68,10 +68,12 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 3.2 发文件（url解析）
+### 3.2 发文件
+
+**url解析**
 
 > [!TIP] 
-> 有些情况下，直接发送 url 文件名可能不是我们想要的，给 url 拼接 query 参数 `$alias` 可用于指定发送给目标的文件名（注意：别名不做文件转换）
+> 发文件支持自定义文件名，注意不做文件转换
 
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
@@ -79,8 +81,22 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 --data '{
     "to": "testUser",
     "data": { 
-      "type": "fileUrl" , 
-      "content": "https://download.samplelib.com/jpeg/sample-clouds-400x300.jpg?$alias=cloud.jpg" 
+      "type": "fileUrl", 
+      "content": "https://download.samplelib.com/jpeg/sample-clouds-400x300.jpg" 
+    }
+}'
+```
+
+**base64**
+```bash
+curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
+--header 'Content-Type: application/json' \
+--data '{
+    "to": "testUser",
+    "data": { 
+      "type": "base64", 
+      "fileAlias": "beautiful-cloud.jpg"
+      "content": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAkACQAAD/4QB0RXhpZgAA..." 
     }
 }'
 ```
