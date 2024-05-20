@@ -90,4 +90,4 @@ curl --location 'https://your.recvdapi.com' \
   }
 ```
 
-你可以简单的理解为回复和发送其实是用的同一个数据结构
+你可以简单的理解为回复和发送其实是用的[同一个数据结构](https://github.com/danni-cool/wechatbot-webhook/wiki/API‐发送消息#data-结构)
