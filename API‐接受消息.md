@@ -61,7 +61,9 @@ curl --location 'https://your.recvdapi.com' \
 | content | **消息内容**，type 为 `fileUrl` 或 `base64` 时会解析 content 成文件 | `String` | - | N | - |
 | fileAlias | **发送的文件名别名** 仅当 type 为 `fileUrl` 或 `base64`有效，用来解决自定义发送文件名问题，base64类型，不填该参数，默认为 时间戳+文件后缀名 | `String` | - | Y | - |
 
-### 如果回复单条消息
+### 快捷回复（通过返回值回复消息）
+
+#### 如果回复单条消息
 
 ```json
  {
@@ -73,7 +75,7 @@ curl --location 'https://your.recvdapi.com' \
   }
 ```
 
-### 组合回复多条消息
+#### 组合回复多条消息
 
 ```json
  {
@@ -88,5 +90,17 @@ curl --location 'https://your.recvdapi.com' \
         "content": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3"
       }
     ]
+  }
+```
+
+### 通过好友申请并回复
+
+```
+{
+    "success": true,
+    "data": {
+      "type": "text",
+      "content": "你好！新朋友"
+    }
   }
 ```
