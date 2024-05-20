@@ -81,7 +81,8 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 --data '{
     "to": "testUser",
     "data": { 
-      "type": "fileUrl", 
+      "type": "fileUrl",
+      "fileAlias": "beautiful-cloud.jpg",
       "content": "https://download.samplelib.com/jpeg/sample-clouds-400x300.jpg" 
     }
 }'
@@ -99,7 +100,6 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
     "to": "testUser",
     "data": { 
       "type": "base64", 
-      "fileAlias": "beautiful-cloud.jpg"
       "content": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAkACQAAD/4QB0RXhpZgAA..." 
     }
 }'
