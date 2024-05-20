@@ -1,15 +1,15 @@
-# 推消息v2版本接口（json）
+# 1.推消息v2版本接口（json）
 
 推消息 v2 版本接口支持的功能最广(单条 / 群发/ 文件url解析 / 发送base64 等)，如果要发送本地文件，请移步v1版本接口
 
-## 1. 请求体
+## 请求体
 
 - **url** : http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]
 - **methods** : `POST`
 - **contentType** : `application/json`
 - **body** : 格式见下方 [1.1 body 参数](#11-body-参数)
 
-### 1.1 body 参数
+### body 参数
 
 | 参数 |  说明 | 数据类型 | 默认值 | 可否为空 | 可选参数 |
 | -- | -- | -- | -- | -- | -- |
@@ -17,7 +17,7 @@
 | isRoom | **是否发给群消息**，这个参数决定了找人的时候找的是群还是人，因为昵称其实和群名相同在技术处理上 | `Boolean` | `false`  | Y  |  `true`  `false`  |
 | data | 消息体结构,见下方 [1.2 data 结构](#12-data-结构) | `Object`  `Array` | `false`  | N  |  `true`  `false`  |
 
-### 1.2 data 结构
+### data 结构
 
 | 参数 |  说明 | 数据类型 | 默认值 | 可否为空 | 可选参数 |
 | -- | -- | -- | -- | -- | -- |
@@ -25,7 +25,7 @@
 | content | **消息内容**，type 为 `fileUrl` 或 `base64` 时会解析 content 成文件 | `String` | - | N | - |
 | fileAlias | **发送的文件名别名** 仅当 type 为 `fileUrl` 或 `base64`有效，用来解决自定义发送文件名问题，base64类型，不填该参数，默认为 时间戳+文件后缀名 | `String` | - | Y | - |
 
-### 1.3 请求体json示例
+### 请求体json示例
 
 ```json
 {
@@ -37,7 +37,7 @@
 }
 ```
 
-## 2. 返回体
+## 返回体
 
 - **`success`**: 消息发送成功与否，群发消息即使部份发送成功也会返回 `true`
 - **`message`**: 出错时提示的消息
@@ -71,9 +71,9 @@
 }
 ```
 
-## 3. 请求示例 curl
+## 请求示例 curl
 
-### 3.1 发给个人
+### 发给个人
 
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
@@ -84,7 +84,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 3.2 发文件
+### 发文件
 
 **url解析**
 
@@ -121,7 +121,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 3.3 发送群消息
+### 发送群消息
 
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
@@ -133,7 +133,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 3.4 同一对象多条消息(群消息同理)
+### 同一对象多条消息(群消息同理)
 
 ```bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
@@ -153,7 +153,7 @@ curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN
 }'
 ```
 
-### 3.5 群发消息
+### 群发消息
 
 ``` bash
 curl --location 'http://localhost:3001/webhook/msg/v2?token=[YOUR_PERSONAL_TOKEN]' \
