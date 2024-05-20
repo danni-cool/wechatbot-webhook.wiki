@@ -53,7 +53,7 @@ curl --location 'https://your.recvdapi.com' \
 | success | 该条请求成功与否，返回 false 或者无该字段，不会处理回复，**有一些特殊消息也通过这个字段控制，比如加好友邀请，返回 `true` 则会通过好友请求** | `Boolean` | - | Y | `true` `false` |
 | data | 如果需要回复消息的话，需要定义data字段 | `Object` `Object Array` | - | Y | |
 
-#### `response.data` 结构
+### `response.data` 结构
 
 | 参数 |  说明 | 数据类型 | 默认值 | 可否为空 | 可选参数 |
 | -- | -- | -- | -- | -- | -- |
@@ -61,9 +61,7 @@ curl --location 'https://your.recvdapi.com' \
 | content | **消息内容**，type 为 `fileUrl` 或 `base64` 时会解析 content 成文件 | `String` | - | N | - |
 | fileAlias | **发送的文件名别名** 仅当 type 为 `fileUrl` 或 `base64`有效，用来解决自定义发送文件名问题，base64类型，不填该参数，默认为 时间戳+文件后缀名 | `String` | - | Y | - |
 
-其实回复和发送其实是用的[同一个数据结构](https://github.com/danni-cool/wechatbot-webhook/wiki/API‐发送消息#data-结构)
-
-如果回复单条消息
+### 如果回复单条消息
 
 ```json
  {
@@ -75,7 +73,7 @@ curl --location 'https://your.recvdapi.com' \
   }
 ```
 
-组合回复多条消息
+### 组合回复多条消息
 
 ```json
  {
