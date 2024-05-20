@@ -57,8 +57,11 @@ curl --location 'https://your.recvdapi.com' \
 
 | 参数 |  说明 | 数据类型 | 默认值 | 可否为空 | 可选参数 |
 | -- | -- | -- | -- | -- | -- |
-| type | **消息类型**，该字段不填默认当文本类型传输 | `String`  | `text` | Y | `text`  `fileUrl` | 支持 **文字** 和 **文件**，  |
-| content | **消息内容**，如果希望发多个Url并解析，type 指定为 fileUrl 同时，content 里填 url 以英文逗号分隔 | `String` | - | N | - |
+| type | **消息类型**, 字段留空解析为纯文本 | `String`  `text` | - | Y | `text`  `fileUrl` `base64` | 支持 **文字** 和 **文件**，  |
+| content | **消息内容**，type 为 `fileUrl` 或 `base64` 时会解析 content 成文件 | `String` | - | N | - |
+| fileAlias | **发送的文件名别名** 仅当 type 为 `fileUrl` 或 `base64`有效，用来解决自定义发送文件名问题，base64类型，不填该参数，默认为 时间戳+文件后缀名 | `String` | - | Y | - |
+
+其实回复和发送其实是用的[同一个数据结构](https://github.com/danni-cool/wechatbot-webhook/wiki/API‐发送消息#data-结构)
 
 如果回复单条消息
 
@@ -89,5 +92,3 @@ curl --location 'https://your.recvdapi.com' \
     ]
   }
 ```
-
-你可以简单的理解为回复和发送其实是用的[同一个数据结构](https://github.com/danni-cool/wechatbot-webhook/wiki/API‐发送消息#data-结构)
